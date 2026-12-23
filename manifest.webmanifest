@@ -1,0 +1,1 @@
+{"name": "Mi clase", "short_name": "Mi clase", "lang": "es", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0a402d", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}

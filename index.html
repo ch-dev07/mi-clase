@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi clase PEOC</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi clase"><meta name="theme-color" content="#0a402d">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14201b;--mut:#5b6963;--line:#d9dfdc;--blue:#0b4a34;--mark:#0f7a54;--soft:#edf4f0;--warn:#875600;--bad:#a3271b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+h1,h2,.num{font-family:Jost,"Century Gothic",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:42px;font-weight:300}h2{font-size:22px;margin:36px 0 8px;color:var(--blue)}h2.malo{color:var(--bad)}
+main,header>div{max-width:720px;margin:auto;padding-inline:18px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;cursor:pointer;border-radius:2px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:14px}p{margin:6px 0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:30px 0 0;color:#fff;background:radial-gradient(120% 130% at 72% 8%,#15704e,#0a402d 48%,#052319)}header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#8f9896,#eef1f0 30%,#a3aba9 55%,#f6f8f7 78%,#8f9896)}header svg{display:block;width:100%;height:auto;margin-top:22px;fill:none;stroke:#e6ebe9;stroke-width:.9}header svg .f{stroke:#7fb39d;stroke-width:.6}
+header p{font-size:16px;margin:8px 0 0;max-width:46ch;color:#d3e2db}
+</style>
+<header><div><h1 id="titulo">Tareas</h1><p id="resumen">Cargando tus datos…</p>
+<svg viewBox="0 0 360 60" aria-hidden="true"><path class="f" d="M210 12V22M214 12V22M218 12V22M222 12V22M226 12V22M230 12V22M234 12V22M238 12V22M242 12V22M246 12V22M250 12V22M254 12V22M258 12V22M262 12V22M266 12V22M270 12V22M274 12V22M278 12V22M282 12V22M286 12V22M290 12V22M294 12V22M298 12V22M302 12V22M306 12V22M310 12V22M314 12V22M318 12V22M38 38H298M116 30V60M129 30V60M181 30V60M233 30V60"/><path d="M0 63H360" stroke="none"/><path d="M20 24H326V30H20ZM206 24V10H326V24M206 12H326M64 30V60M90 30V60M116 30V60M142 30V60M168 30V60M194 30V60M220 30V60M246 30V60M272 30V60M298 30V60M38 30V60M298 30V60M312 30V60M298 45H312M142 60V38H168V60"/></svg></div></header>
+<style>
+.fila{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:12px 0}
+.fila .txt{flex:1;text-align:left;padding:2px 0;line-height:1.35}
+.fila b{font-weight:500;font-size:16px;display:block;overflow-wrap:anywhere}
+.check{flex:none;width:44px;height:44px;display:grid;place-items:center;margin-left:-8px}
+.check i{width:22px;height:22px;border:1px solid var(--mark);border-radius:1px;display:grid;place-items:center}
+.check[aria-pressed=true] i{background:var(--mark)}
+.check[aria-pressed=true] i::after{content:"";width:11px;height:6px;border:solid var(--bg);border-width:0 0 1.5px 1.5px;transform:translateY(-2px) rotate(-45deg)}
+.hecha b{text-decoration:line-through;color:var(--mut)}
+.ex{display:inline-block;border:1px solid var(--bad);color:var(--bad);font-weight:500;font-size:13px;line-height:20px;padding:0 7px;margin-right:8px}
+.cuando{flex:none;text-align:right;font-weight:500;font-size:14px;padding-top:3px;max-width:96px}
+.malo{color:var(--bad)}.ojo{color:var(--warn)}
+.vacio{background:var(--soft);padding:22px 18px;margin-top:22px}
+.tag{display:inline-block;color:#fff;font-weight:600;font-size:13px;line-height:22px;padding:0 9px;margin:0 8px 5px 0;border-radius:2px}.hecha .tag{opacity:.45}.pto{display:inline-block;width:11px;height:11px;margin-right:9px;flex:none}
+/* línea de cota */
+.mod{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.mod .cab{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.mod .cab b{font-weight:500;font-size:16px}.mod .num{flex:none;font-size:28px;white-space:nowrap}
+.cota{position:relative;height:22px;margin:6px 6px 2px;color:var(--mark)}
+.cota.ojo{color:var(--warn)}.cota.malo{color:var(--bad)}.cota::before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px solid var(--line)}
+.cota i{position:absolute;top:6px;height:9px;border-left:1px solid var(--mut)}
+.cota span{position:absolute;left:0;top:9px;height:3px;background:currentColor}
+details.mod summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:16px;justify-content:space-between;gap:10px}
+.campo{display:block;font-weight:500;font-size:14px;margin:16px 0 0}
+.campo input,.campo select{display:block;width:100%;min-height:46px;margin-top:5px;padding:8px 11px;font-size:16px;font-weight:400;background:var(--bg);border:1px solid #9a9fa6;border-radius:2px;-webkit-appearance:none;appearance:none}
+.campo select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(-45deg,transparent 50%,var(--mut) 50%);background-size:7px 7px;background-position:calc(100% - 19px) 55%,calc(100% - 12px) 55%;background-repeat:no-repeat;padding-right:34px}
+</style>
+<main>
+<section id="v-tareas"></section>
+<section id="v-faltas" hidden></section>
+<section id="v-calendario" hidden></section>
+<section id="v-modulos" hidden></section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav div{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{min-height:56px;font-size:15px;padding:0 2px;font-weight:500;border-radius:0;color:var(--mut)}
+nav button[aria-current=page]{color:var(--blue);box-shadow:inset 0 3px var(--mark)}
+#mas{position:fixed;right:max(18px,calc(50vw - 342px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:2}
+.pri{background:var(--blue);color:#fff;font-weight:500;padding:12px 22px}
+.sec{font-weight:500;padding:10px 14px;color:var(--blue)}.del{color:var(--bad);font-weight:500;padding:10px 14px}
+dialog{border:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));width:min(100%,560px);max-width:100%;max-height:92%;margin:auto auto 0;border-radius:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0009}dialog h2{margin:0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acc{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-top:20px}.acc .del{margin-right:auto}
+.ops{display:flex;gap:8px;margin-top:12px}.ops button,.hora button{flex:1;border:1px solid #9a9fa6;padding:6px 8px;font-weight:500;line-height:1.2}
+.ops button[aria-pressed=true],.hora button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hora{display:flex;gap:8px;align-items:center;margin-top:8px}.hora button{font-size:15px;padding-inline:4px}.hora>span{width:44px;flex:none;font-weight:600}
+#aviso{position:fixed;left:18px;right:18px;bottom:calc(136px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:2px;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:48px;z-index:3}
+#aviso button{font-weight:600;text-decoration:underline}
+</style>
+<button id="mas" class="pri">Añadir tarea</button>
+<nav aria-label="Secciones"><div><button data-tab="tareas">Tareas</button><button data-tab="faltas">Faltas</button><button data-tab="calendario">Calendario</button><button data-tab="modulos">Módulos</button></div></nav>
+
+<dialog id="d-tarea" aria-labelledby="t-cab"><form id="f-tarea" novalidate>
+<h2 id="t-cab">Nueva tarea</h2>
+<div class="ops" id="t-tipo"><button type="button" data-v="tarea">Tarea</button><button type="button" data-v="examen">Examen</button></div>
+<label class="campo">Qué es<input id="t-titulo" maxlength="140" autocomplete="off"></label>
+<p id="t-err" class="malo" role="alert" hidden>Escribe qué es para poder guardarla.</p>
+<label class="campo">Módulo<select id="t-mod"></select></label>
+<div class="par"><label class="campo">Fecha<input id="t-fecha" type="date"></label><label class="campo">Hora (opcional)<input id="t-hora" type="time"></label></div>
+<label class="campo">Nota (opcional)<input id="t-nota" maxlength="300" autocomplete="off"></label>
+<div class="acc"><button type="button" class="del" id="t-del">Eliminar</button><button type="button" class="sec" data-cerrar>Cancelar</button><button class="pri">Guardar</button></div>
+</form></dialog>
+
+<dialog id="d-falta" aria-labelledby="a-cab"><form id="f-falta" novalidate>
+<h2 id="a-cab">Apuntar falta</h2>
+<label class="campo">Día<input id="a-fecha" type="date"></label>
+<div id="a-horas"></div>
+<div class="ops" id="a-just"><button type="button" data-v="0">Sin justificar</button><button type="button" data-v="1">Justificada</button></div>
+<label class="campo">Motivo (opcional)<input id="a-nota" maxlength="200" autocomplete="off"></label>
+<p id="a-err" class="malo" role="alert" hidden></p>
+<div class="acc"><button type="button" class="del" id="a-del">Eliminar</button><button type="button" class="sec" data-cerrar>Cancelar</button><button class="pri">Guardar</button></div>
+</form></dialog>
+<dialog id="d-imp" aria-labelledby="i-cab"><form id="f-imp"><h2 id="i-cab">Importar datos</h2>
+<p class="mut">Elige el archivo o pega el texto. Se añade a lo que ya tienes, no borra nada.</p>
+<label class="campo">Archivo<input id="i-file" type="file" accept=".json,application/json,text/plain"></label>
+<label class="campo">O pega el texto<textarea id="i-txt" rows="5" style="display:block;width:100%;margin-top:5px;padding:9px 11px;font:16px/1.4 inherit;border:1px solid #9a9fa6;border-radius:2px;background:var(--bg);color:var(--ink)"></textarea></label>
+<div class="acc"><button type="button" class="sec" data-cerrar>Cancelar</button><button class="pri">Importar</button></div></form></dialog>
+<div id="aviso" role="status" hidden><span></span><button hidden>Deshacer</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SEM=33;
+// sem = horas semanales; pdf = horas del documento del centro
+const M={
+urb:{n:'Urbanismo y obra civil',c:'Urbanismo',sem:3,pdf:170},
+dis:{n:'Diseño y construcción de edificios',c:'Diseño',sem:3,pdf:170},
+red:{n:'Redes y servicios en obra civil',c:'Redes',sem:2,pdf:170},
+ins:{n:'Instalaciones en edificación',c:'Instalaciones',sem:3,pdf:90},
+est:{n:'Estructuras de construcción',c:'Estructuras',sem:2},
+lev:{n:'Levantamientos topográficos',c:'Levantamientos',sem:4},
+rep:{n:'Representaciones de construcción',c:'Representaciones',sem:7},
+opt:{n:'Optativa: ampliación de representaciones',c:'Optativa',sem:2},
+dig:{n:'Digitalización',c:'Digitalización',sem:1},
+ipe:{n:'IPE I',c:'IPE I',sem:3},
+pim:{n:'Proyecto Intermodular',c:'Intermodular'}};
+const COL={urb:'#1f5fa8',dis:'#6a4aa0',red:'#0f766e',ins:'#92400e',est:'#4b5563',lev:'#66650f',rep:'#a32b5b',opt:'#c2410c',dig:'#0b6f93',ipe:'#3f7a2a',pim:'#1f2937'};
+const tag=k=>`<span class="tag" style="background:${COL[k]||'#6b7280'}">${esc(M[k]?.c||'General')}</span>`,pto=k=>`<i class="pto" style="background:${COL[k]||'#6b7280'}"></i>`;
+const K=Object.keys(M),HORAS=['8:30','9:25','10:20','11:40','12:35','13:30'];
+// Calendario escolar de Madrid 2026-2027 (Orden 2034/2026), Almudena y 3 de mayo del calendario del centro: [desde, hasta, nombre]
+const CAL=[['2026-10-12','2026-10-12','Fiesta Nacional'],['2026-11-02','2026-11-02','Todos los Santos'],['2026-11-09','2026-11-09','La Almudena'],['2026-12-07','2026-12-08','Constitución e Inmaculada'],['2026-12-23','2027-01-10','Navidad'],['2027-02-12','2027-02-15','Puente de febrero'],['2027-03-19','2027-03-29','Semana Santa'],['2027-05-03','2027-05-03','Festivo de mayo']];
+const INI='2026-09-08',FIN='2027-06-18';
+const libre=f=>f<INI?'Antes de empezar el curso':f>FIN?'Después de acabar el curso':CAL.find(c=>f>=c[0]&&f<=c[1])?.[2];
+let db=null,tab='tareas',T=[],F=[],AJ={},lt=false,lf=false,la=false,err='';
+let form=null; // {k:'tarea'|'falta', id, ...}
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dia=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const dif=s=>Math.round((dia(s)-dia(iso(new Date())))/864e5);
+const fmt=(s,o={weekday:'short',day:'numeric',month:'short'})=>dia(s).toLocaleDateString('es-ES',o);
+const nuevo=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const h=n=>n+(n===1?' hora':' horas'),dec=n=>String(n).replace('.',',');
+
+function base(k){const m=M[k],mia=AJ[k];if(mia)return{t:mia,o:'puestas por ti'};const e=m.sem*SEM;return m.pdf&&m.pdf<e?{t:m.pdf,o:'del PDF del centro'}:{t:e,o:'aproximadas'}}
+function cuenta(k){const x=F.filter(f=>f.mod===k),s=j=>x.filter(f=>!!f.just===j).reduce((a,f)=>a+f.horas.length,0),j=s(true),i=s(false),b=base(k),lim=b.t*(AJ.pct||20)/100,n=i+j;return{k,j,i,n,b,lim,p:n/b.t*100,q:Math.max(0,Math.ceil(lim-1e-9)-1-n),r:n/lim}}
+
+function pintar(){
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ for(const v of['tareas','faltas','calendario','modulos'])$('v-'+v).hidden=v!==tab;
+ $('titulo').textContent={tareas:'Tareas',faltas:'Faltas',calendario:'Calendario',modulos:'Módulos'}[tab];
+ $('mas').hidden=tab==='modulos'||tab==='calendario'||!db;$('mas').textContent=tab==='faltas'?'Apuntar falta':'Añadir tarea';
+ if(err){$('resumen').textContent=err;if(!lt&&!lf)return}
+ if(tab==='tareas')pTareas();if(tab==='faltas')pFaltas();if(tab==='modulos')pModulos();if(tab==='calendario')pCal();
+}
+function cuando(t){if(!t.fecha)return'Sin fecha';const d=dif(t.fecha),a=d<-1?'Hace '+-d+' días':d===-1?'Ayer':d===0?'Hoy':d===1?'Mañana':d<7?fmt(t.fecha,{weekday:'long'}):fmt(t.fecha,{day:'numeric',month:'short'});return a+(t.hora?' '+t.hora:'')}
+const fTarea=t=>`<div class="fila ${t.hecha?'hecha':''}"><button class="check" data-hecha="${esc(t.id)}" aria-pressed="${!!t.hecha}" aria-label="Marcar ${esc(t.titulo)} como hecha"><i></i></button><button class="txt" data-tarea="${esc(t.id)}">${tag(t.mod)}${t.tipo==='examen'?'<span class="ex">Examen</span>':''}<b>${esc(t.titulo)}</b>${t.nota?`<span class="small mut">${esc(t.nota)}</span>`:''}</button><span class="cuando ${!t.hecha&&t.fecha&&dif(t.fecha)<0?'malo':!t.hecha&&t.fecha&&dif(t.fecha)<2?'ojo':''}">${esc(cuando(t))}</span></div>`;
+function pTareas(){
+ if(!lt)return;
+ const o=(a,b)=>((a.fecha||'9')+(a.hora||'99')).localeCompare((b.fecha||'9')+(b.hora||'99')),p=T.filter(t=>!t.hecha).sort(o),H=T.filter(t=>t.hecha).sort((a,b)=>o(b,a));
+ const g=[['Atrasadas',t=>t.fecha&&dif(t.fecha)<0],['Próximos 7 días',t=>t.fecha&&dif(t.fecha)>=0&&dif(t.fecha)<=7],['Más adelante',t=>t.fecha&&dif(t.fecha)>7],['Sin fecha',t=>!t.fecha]];
+ const at=p.filter(g[0][1]).length,pr=p.filter(g[1][1]).length;
+ if(!err)$('resumen').textContent=!p.length?'No tienes nada pendiente.':(at?at+(at===1?' atrasada y ':' atrasadas y '):'')+(pr?pr+' para los próximos 7 días.':'nada para los próximos 7 días.').replace(/^n/,at?'n':'N');
+ const ab=$('v-tareas').querySelector('details')?.open;
+ $('v-tareas').innerHTML=(p.length?g.map(([n,f])=>{const x=p.filter(f);return x.length?`<h2 class="${n==='Atrasadas'?'malo':''}">${n}</h2>`+x.map(fTarea).join(''):''}).join(''):`<div class="vacio"><h2 style="margin:0">Sin tareas pendientes</h2><p>Abre el aula virtual, busca la próxima entrega o examen y pulsa «Añadir tarea». Aquí se ordenan solas por fecha.</p></div>`)+(H.length?`<details ${ab?'open':''} style="margin-top:26px"><summary class="mut" style="min-height:44px;cursor:pointer">Hechas (${H.length})</summary>${H.map(fTarea).join('')}</details>`:'');
+}
+function pCal(){const y=iso(new Date()),d=x=>fmt(x,{weekday:'short',day:'numeric',month:'short'}),v=CAL.filter(c=>c[1]>=y);
+ const x=[...v.map(c=>[c[2],c[0]===c[1]?d(c[0]):d(c[0])+' al '+d(c[1])]),['Evaluación ordinaria','hasta el '+d('2027-06-10')],['Último día de clase',d(FIN)]];
+ const a=v.find(c=>c[0]<=y),sig=v.find(c=>c[0]>y),L={weekday:'long',day:'numeric',month:'long'};let vu;if(a){vu=dia(a[1]);do vu.setDate(vu.getDate()+1);while([0,6].includes(vu.getDay())||libre(iso(vu)))}
+ if(!err)$('resumen').textContent=y>FIN?'El curso ha terminado.':a?`${a[2]}. Vuelves a clase el ${fmt(iso(vu),L)}.`:sig?`Próximos días sin clase: ${sig[2]}, desde el ${fmt(sig[0],L)}.`:`Último día de clase: ${fmt(FIN,L)}.`;
+ $('v-calendario').innerHTML=y>FIN?'':`<h2>Lo que queda de curso</h2>${x.map(c=>`<div class="fila" style="justify-content:space-between"><b>${c[0]}</b><span class="mut" style="text-align:right">${c[1]}</span></div>`).join('')}<p class="small mut">Fechas de la Comunidad de Madrid (Orden 2034/2026) y del calendario de tu centro.</p>`}
+const cota=c=>`<div class="cota ${c.r>=.75?'malo':c.r>=.5?'ojo':''}" role="img" aria-label="${h(c.n)} de falta, límite ${dec(+c.lim.toFixed(1))}"><span style="width:${Math.min(100,c.r*100)}%"></span><i style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i></div>`;
+function pFaltas(){
+ if(!lf||!la)return;
+ const L=K.filter(k=>M[k].sem).map(cuenta).sort((a,b)=>b.r-a.r),sin=F.filter(f=>!M[f.mod]),w=L[0];
+ if(!err)$('resumen').textContent=!F.length?'No tienes faltas apuntadas.':w.r>=1?`En ${M[w.k].c} has llegado al límite. Habla con tu tutor.`:`${w.r>=.5?'Vigila':'Donde más llevas es'} ${M[w.k].c}: te ${w.q===1?'queda':'quedan'} ${h(w.q)}.`;
+ const dias={};[...F].sort((a,b)=>b.fecha.localeCompare(a.fecha)||a.horas[0]-b.horas[0]).forEach(f=>(dias[f.fecha]??=[]).push(f));
+ const ns=sin.reduce((a,f)=>a+f.horas.length,0);
+ $('v-faltas').innerHTML=(ns?`<div class="vacio"><b>${h(ns)} sin módulo</b><p>No suman en ningún módulo todavía. Tócalas en el historial para decir de cuál son.</p></div>`:'')+
+ `<h2>Horas que te quedan</h2><p class="small mut">Puedes faltar esas horas sin llegar al ${AJ.pct||20} %. La marca del medio es la mitad del límite. Suman todas las faltas, también las justificadas, por seguridad.</p>`+
+ L.map(c=>`<div class="mod"><div class="cab"><b>${pto(c.k)}${esc(M[c.k].n)}</b><span class="num ${c.r>=.75?'malo':c.r>=.5?'ojo':''}">${c.r>=1?'Límite':c.q+' h'}</span></div>${cota(c)}<span class="small mut">Llevas ${h(c.n)} (${dec(+c.p.toFixed(1))} %)${c.i?`, <span class="malo">${c.i} sin justificar</span>`:''}. Total del módulo: ${c.b.t} horas ${c.b.o}.</span></div>`).join('')+
+ `<h2>Historial</h2>`+(F.length?Object.entries(dias).map(([d,x])=>x.map(f=>`<div class="fila"><button class="txt" data-falta="${esc(f.id)}"><b>${pto(f.mod)}${esc(M[f.mod]?.n||'Sin módulo')}</b><span class="mut">${esc(fmt(d))}, ${f.horas.map(i=>HORAS[i]).join(', ')}</span>${f.nota?`<br><span class="small mut">${esc(f.nota)}</span>`:''}</button><span class="cuando ${f.just?'mut':'malo'}">${f.just?'Justificada':'Sin justificar'}</span></div>`).join('')).join(''):'<p class="mut">Cuando apuntes una falta saldrá aquí.</p>')+
+ `<p class="small mut" style="margin-top:18px">Si un número no coincide con Raíces, el que vale es el de Raíces.</p>`;
+}
+function pModulos(){
+ if(!la)return;
+ if(!err)$('resumen').textContent='Horas totales de cada módulo y límite de faltas.';
+ const ab=[...$('v-modulos').querySelectorAll('details[open]')].map(d=>d.dataset.k);
+ $('v-modulos').innerHTML=`<label class="campo">Límite de faltas (%)<input id="aj-pct" data-aj="pct" type="number" inputmode="numeric" min="1" max="100" value="${AJ.pct||20}"></label><h2>Tus módulos</h2>`+K.map(k=>{const m=M[k];return`<details class="mod" data-k="${k}" ${ab.includes(k)?'open':''}><summary><span>${pto(k)}${esc(m.n)}</span></summary>${m.sem?`<label class="campo">Horas totales del módulo<input id="aj-${k}" data-aj="${k}" type="number" inputmode="numeric" min="1" max="999" placeholder="${base(k).t}" value="${AJ[k]||''}"></label><p class="small mut">${AJ[k]?'Es la cifra que has puesto. Bórrala para volver a la automática.':`Ahora usa ${base(k).t} horas ${base(k).o}.`}${m.pdf?` El PDF del centro dice ${m.pdf}; por tu horario salen unas ${m.sem*SEM}. Se usa la más baja hasta que lo confirme tu tutor.`:` Calculadas con ${m.sem} h a la semana.`}</p>`:'<p class="small mut">No sale en tu horario, así que solo sirve para tareas.</p>'}</details>`}).join('')+`<h2>Tus datos</h2><p class="small mut">Se guardan solo en este móvil. Haz una copia de vez en cuando.</p><div class="ops"><button data-cop="pegar">Importar datos</button><button data-cop="copiar">Hacer copia</button></div>`;
+}
+
+let tm;function aviso(t,f){const a=$('aviso');a.hidden=false;a.firstChild.textContent=t;const b=a.lastChild;b.hidden=!f;b.onclick=()=>{a.hidden=true;f()};clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,6000)}
+async function graba(f,ok,des){try{await f();if(ok)aviso(ok,des);return true}catch(e){aviso('No se ha guardado. Comprueba la conexión y prueba otra vez.');return false}}
+const limpio=({id,...o})=>o,pon=(c,o)=>db.doc(c+'/'+o.id).set(limpio(o)),quita=(c,o)=>db.doc(c+'/'+o.id).delete();
+
+const press=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+
+$('t-mod').innerHTML='<option value="">General</option>'+K.map(k=>`<option value="${k}">${esc(M[k].n)}</option>`).join('');
+function abreTarea(t){
+ form={k:'tarea',id:t.id||'',tipo:t.tipo||'tarea'};$('t-cab').textContent=t.id?'Editar':'Nueva tarea o examen';$('t-del').hidden=!t.id;$('t-err').hidden=true;
+ $('t-titulo').value=t.titulo||'';$('t-mod').value=t.mod||'';$('t-fecha').value=t.fecha||'';$('t-hora').value=t.hora||'';$('t-nota').value=t.nota||'';press('t-tipo',form.tipo);if(!$('d-tarea').open)$('d-tarea').showModal();
+}
+const vTarea=()=>({id:form.id,tipo:form.tipo,titulo:$('t-titulo').value.trim(),mod:$('t-mod').value,fecha:$('t-fecha').value,hora:$('t-hora').value,nota:$('t-nota').value.trim()});
+$('t-tipo').onclick=e=>{const v=e.target.dataset.v;if(v){form.tipo=v;press('t-tipo',v)}};
+$('f-tarea').onsubmit=async e=>{e.preventDefault();const v=vTarea();$('t-err').hidden=!!v.titulo;if(!v.titulo)return $('t-titulo').focus();
+ const old=T.find(t=>t.id===v.id),o={...(old||{hecha:false}),...v,id:v.id||nuevo()};if(await graba(()=>pon('tareas',o),'Guardada'))$('d-tarea').close()};
+$('t-del').onclick=async()=>{const o=T.find(t=>t.id===form.id);if(o&&await graba(()=>quita('tareas',o),'Eliminada',()=>graba(()=>pon('tareas',o))))$('d-tarea').close()};
+
+function abreFalta(f){
+ form={k:'falta',id:f.id||'',just:f.just?1:0,sel:f.sel||Object.fromEntries((f.horas||[]).map(i=>[i,f.mod||'?']))};
+ $('a-cab').textContent=f.id?'Editar falta':'Apuntar falta';$('a-del').hidden=!f.id;$('a-err').hidden=true;$('a-fecha').value=f.fecha||iso(new Date());$('a-nota').value=f.nota||'';press('a-just',form.just);pHoras();if(!$('d-falta').open)$('d-falta').showModal();
+}
+function pHoras(){const v=$('a-fecha').value,l=v&&libre(v),x=v&&!l&&AJ.horario?.[dia(v).getDay()];
+ $('a-horas').innerHTML=x?'<p class="mut" style="margin-top:14px">Toca el módulo en cada hora que faltaste.</p>'+x.map((ms,i)=>`<div class="hora"><span>${HORAS[i]}</span>${ms.map(m=>`<button type="button" data-h="${i}" data-m="${m}" aria-pressed="${form.sel[i]===m}">${esc(M[m].c)}</button>`).join('')}</div>`).join(''):!AJ.horario?'<p class="mut">Falta tu horario. Impórtalo en Módulos.</p>':`<p class="mut">Ese día no hay clase${l?': '+l:''}. Elige otro.</p>`}
+$('a-fecha').onchange=()=>{form.sel={};pHoras()};
+$('a-horas').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const{h:i,m}=b.dataset;if(form.sel[i]===m)delete form.sel[i];else form.sel[i]=m;pHoras();$('a-horas').querySelector(`[data-h="${i}"][data-m="${m}"]`).focus()};
+$('a-just').onclick=e=>{const v=e.target.dataset.v;if(v){form.just=+v;press('a-just',v)}};
+$('f-falta').onsubmit=async e=>{e.preventDefault();const fecha=$('a-fecha').value,nota=$('a-nota').value.trim(),g={};
+ for(const[i,m]of Object.entries(form.sel))(g[m]??=[]).push(+i);const E=s=>{$('a-err').textContent=s;$('a-err').hidden=!s};
+ if(!Object.keys(g).length)return E('Toca al menos una hora.');
+ const dup=F.some(f=>f.id!==form.id&&f.fecha===fecha&&f.horas.some(i=>form.sel[i]));if(dup)return E('Alguna de esas horas ya está apuntada ese día. Edítala en el historial.');E('');
+ const os=Object.entries(g).map(([m,hs],n)=>({id:n===0&&form.id||nuevo(),fecha,mod:m==='?'?'':m,horas:hs.sort(),just:!!form.just,nota}));
+ if(await graba(async()=>{for(const o of os)await pon('faltas',o)},'Guardada'))$('d-falta').close()};
+$('a-del').onclick=async()=>{const o=F.find(f=>f.id===form.id);if(o&&await graba(()=>quita('faltas',o),'Eliminada',()=>graba(()=>pon('faltas',o))))$('d-falta').close()};
+
+for(const d of document.querySelectorAll('dialog')){d.addEventListener('close',()=>form=null);d.querySelector('[data-cerrar]').onclick=()=>d.close()}
+$('mas').onclick=()=>tab==='faltas'?abreFalta({}):abreTarea({});
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.tab;if(t){tab=t;pintar();scrollTo(0,0)}};
+document.querySelector('main').addEventListener('click',e=>{const q=s=>e.target.closest('['+s+']');let b;
+ if(!db)return;
+ if(b=q('data-hecha')){const t=T.find(x=>x.id===b.dataset.hecha),o={...t,hecha:!t.hecha};graba(()=>pon('tareas',o),o.hecha?'Hecha':'Vuelve a pendientes',()=>graba(()=>pon('tareas',t)))}
+ else if(b=q('data-tarea'))abreTarea(T.find(x=>x.id===b.dataset.tarea));
+ else if(b=q('data-falta'))abreFalta(F.find(x=>x.id===b.dataset.falta))});
+$('v-modulos').addEventListener('change',e=>{const k=e.target.dataset.aj;if(!k||!db)return;const v=Math.round(+e.target.value),o={...AJ};if(v>0&&v<=(k==='pct'?100:999))o[k]=v;else delete o[k];graba(()=>db.doc('ajustes/general').set(o),'Guardado')});
+
+const LS='mi-clase',lee=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}};
+let D={tareas:{},faltas:{},ajustes:{},...lee()};
+const guarda=n=>{localStorage.setItem(LS,JSON.stringify(n));D=n;carga()},copia=()=>JSON.parse(JSON.stringify(D));
+function carga(){const l=c=>Object.entries(D[c]).map(([id,o])=>({...o,id}));T=l('tareas');F=l('faltas').filter(f=>f.fecha&&Array.isArray(f.horas));AJ={...D.ajustes.general};lt=lf=la=true;pintar()}
+db={doc:p=>{const[c,i]=p.split('/');return{set:async o=>{const n=copia();n[c][i]=o;guarda(n)},delete:async()=>{const n=copia();delete n[c][i];guarda(n)}}}};
+function importa(t){let d;try{d=JSON.parse(t)}catch(e){}if(!d||d.app!=='mi-clase')return aviso('Esos datos no son de esta app.');
+ const n=copia();let k=0;for(const c of['tareas','faltas'])for(const[i,o]of Object.entries(d[c]||{})){n[c][i]=o;k++}
+ const g={...n.ajustes.general};for(const[a,v]of Object.entries(d.ajustes?.general||{}))g[a]=a==='horario'?v:+v||undefined;n.ajustes.general=g;
+ try{guarda(n);aviso('Importado: '+k+(k===1?' dato':' datos'));return true}catch(e){aviso('No se ha guardado. Puede que falte espacio.')}}
+$('v-modulos').addEventListener('click',async e=>{const a=e.target.dataset.cop;if(!a)return;
+ if(a==='pegar'){$('i-txt').value='';$('d-imp').showModal()}
+ else{const t=JSON.stringify({app:'mi-clase',...D});try{await navigator.clipboard.writeText(t);aviso('Copia hecha. Pégala en Notas para guardarla.')}catch(x){$('i-txt').value=t;$('d-imp').showModal();$('i-txt').select()}}});
+$('i-file').onchange=async e=>{const f=e.target.files[0];if(f&&importa(await f.text()))$('d-imp').close();e.target.value=''};
+$('f-imp').onsubmit=e=>{e.preventDefault();if(importa($('i-txt').value))$('d-imp').close()};
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!form&&tab!=='modulos')pintar()});
+carga();navigator.storage?.persist?.();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
